@@ -1,0 +1,7 @@
+Este parche cambia assistant_desktop_qt.py para que use un arranque simple:
+1) levanta el servidor local
+2) inicia assistant_avatar_qt.py igual que el comando manual que sí funciona
+3) espera unos segundos a que el avatar quede vivo/listo
+4) abre la sala de controles
+
+Ya no usa una ventana loader compleja.

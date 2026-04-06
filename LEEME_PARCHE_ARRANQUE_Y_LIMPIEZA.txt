@@ -1,0 +1,28 @@
+PARCHE: arranque completo + limpieza de basura
+
+Qué cambia:
+1) assistant_desktop_qt.py ahora intenta levantar el servidor local automáticamente.
+2) Iniciar_Asistente_Escritorio_Qt.ps1 ahora abre todo con una sola acción.
+3) Se añade Limpiar_Proyecto_Asistente.ps1 para borrar backups, pyc, __pycache__ y carpetas duplicadas.
+
+Cómo aplicar:
+- Copia estos archivos dentro de tu carpeta assistant_mascot y reemplaza los existentes.
+
+Cómo arrancar:
+- Usa: Iniciar_Asistente_Escritorio_Qt.ps1
+- También puedes ejecutar directamente: assistant_desktop_qt.py
+  Ahora ese archivo intenta levantar uvicorn por sí mismo.
+
+Cómo limpiar el proyecto:
+- Limpieza normal:
+  .\Limpiar_Proyecto_Asistente.ps1
+
+- Solo simular limpieza:
+  .\Limpiar_Proyecto_Asistente.ps1 -WhatIfOnly
+
+- Limpieza incluyendo .venv:
+  .\Limpiar_Proyecto_Asistente.ps1 -RemoveVenv
+
+Recomendación:
+- Primero ejecuta la limpieza normal.
+- Luego arranca usando Iniciar_Asistente_Escritorio_Qt.ps1

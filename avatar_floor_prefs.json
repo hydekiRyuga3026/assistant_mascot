@@ -1,0 +1,12 @@
+{
+  "window_nudge_x": 48,
+  "window_nudge_y": 0,
+  "taskbar_overlap_px": 14,
+  "guided_taskbar_top": 895,
+  "detected_taskbar_top": 895,
+  "floor_origin": "manual guiado",
+  "anchor_mode": "manual-floor",
+  "patrol_auto_enabled": false,
+  "patrol_enabled": false,
+  "saved_at": 1775435231.5050788
+}

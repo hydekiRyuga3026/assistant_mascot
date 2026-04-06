@@ -1,0 +1,15 @@
+Este mini parche corrige dos cosas:
+
+1) Evita el bloqueo de PowerShell por política de ejecución usando lanzadores .bat.
+2) Corrige la posición del bloque param() en Limpiar_Proyecto_Asistente.ps1.
+
+Cómo usar:
+- Para limpiar sin pelear con PowerShell:
+  Limpiar_Proyecto_Asistente.bat
+
+- Para iniciar todo con una sola acción:
+  Iniciar_Asistente_Escritorio_Qt.bat
+
+También puedes seguir usando PowerShell manualmente así:
+- powershell -ExecutionPolicy Bypass -File .\Limpiar_Proyecto_Asistente.ps1
+- powershell -ExecutionPolicy Bypass -File .\Iniciar_Asistente_Escritorio_Qt.ps1

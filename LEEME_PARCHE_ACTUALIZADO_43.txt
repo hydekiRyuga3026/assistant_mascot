@@ -1,0 +1,20 @@
+PARCHE ACTUALIZADO PARA assistant_mascot fase 3.5 prueba 43
+
+Incluye:
+- reinicio automático en modo compatibilidad si el avatar se queda en 42%
+- telemetría de error JS/runtime para que el loader no quede ciego
+- arranque del avatar con flags más tolerantes cuando AVATAR_QT_COMPAT=1
+
+Archivos reemplazados:
+- assistant_desktop_qt.py
+- assistant_avatar_qt.py
+- avatar_qt_mod/bootstrap.py
+- avatar_qt_mod/window.py
+- web/desktop_qt.html
+- web/avatar_qt_only.mjs
+
+Uso:
+1) reemplaza el contenido del parche sobre D:\Mascota IA\assistant_mascot
+2) inicia con Iniciar_Asistente_Escritorio_Qt.bat
+
+Si sigue fallando, ahora el loader debería mostrar texto tipo error: ... o js:...

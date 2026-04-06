@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mascota + Room_Export</title>
+  <style>
+    html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:system-ui,Segoe UI,Roboto,Arial}
+    canvas{display:block}
+    .panel{
+      position:fixed;left:14px;top:14px;z-index:10;
+      background:rgba(0,0,0,.45);backdrop-filter:blur(8px);
+      border-radius:16px;padding:14px 14px 12px 14px;color:#fff;
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      min-width:320px
+    }
+    .title{font-weight:800;font-size:20px;margin-bottom:6px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+    button{
+      border:0;border-radius:10px;padding:8px 12px;
+      font-weight:700;cursor:pointer;background:#fff;color:#111
+    }
+    button.secondary{background:#2b2f3a;color:#fff}
+    .hint{opacity:.9;font-size:14px;line-height:1.35;margin-top:10px}
+    .ok{display:inline-block;background:#2ecc71;color:#0b1020;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:900}
+    .fps{
+      position:fixed;right:10px;bottom:10px;z-index:10;
+      background:rgba(0,0,0,.55);color:#fff;border-radius:12px;
+      padding:6px 10px;font-weight:800;font-size:13px
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="panel">
+    <div class="title">Room Viewer</div>
+    <div id="status">Cargando...</div>
+
+    <div class="row">
+      <button id="btnIdle">Idle</button>
+      <button id="btnRandom" class="secondary">Caminar random</button>
+      <button id="btnFloat" class="secondary">Flotar ON/OFF</button>
+      <button id="btnReset">Reset cámara</button>
+    </div>
+
+    <div class="hint">
+      Click/toque en el piso: mover a ese punto<br/>
+      Zoom: rueda / Flechas ↑↓ (Shift = turbo)
+    </div>
+  </div>
+
+  <div class="fps" id="fps">FPS: -- | DPR: -- | Tri: -- | Calls: --</div>
+
+  <script type="module" src="./glb_mascot.mjs"></script>
+</body>
+</html>

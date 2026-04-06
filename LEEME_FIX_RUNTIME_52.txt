@@ -1,0 +1,6 @@
+Parche para fase 3.5 prueba 52.
+
+Cambios:
+- bootstrap usa diagnostico fallback para modelLoaded/runtimeReady/version
+- desktop_qt.html expone diagnostico base
+- avatar_qt_only.mjs publica phase/version/modelLoaded/runtimeReady mas temprano

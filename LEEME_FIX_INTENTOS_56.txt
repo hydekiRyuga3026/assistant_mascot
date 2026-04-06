@@ -1,0 +1,14 @@
+Parche para assistant_mascot fase 3.5 prueba 56
+
+Corrige el fallo intermitente que obligaba a abrir 2 o 3 veces:
+- El probe WebGL podía devolver webgl-unavailable en Qt WebEngine aunque el renderer real sí podía crearse.
+- Ese probe llamaba reportFatal() antes de que la variable renderer estuviera inicializada.
+- Eso disparaba el error JS: Cannot access 'renderer' before initialization.
+- Ese error rompía la evaluación del módulo y terminaba en mensajes como:
+  Failed to fetch dynamically imported module: http://127.0.0.1:8017/avatar_qt_only.mjs
+
+Cambios:
+- renderer/currentModel ahora existen antes de cualquier llamada a reportFatal().
+- El probe WebGL deja de ser fatal por sí solo.
+- La carga real se decide por la creación del renderer, no por el probe preliminar.
+- Si el probe falla pero el renderer sí arranca, se limpia webglError para no dejar falso negativo.

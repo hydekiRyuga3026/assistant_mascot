@@ -1,0 +1,14 @@
+Parche experimental para 3.5-58 centrado en QWebEngine.
+
+Cambios:
+- Ruta gráfica única por defecto: ANGLE + D3D11.
+- QApplication ahora fija AA_ShareOpenGLContexts y OpenGLRhi antes de crear la app.
+- El loader deja de arrancar siempre en compatibilidad/software.
+- avatar_qt_only.mjs ahora reintenta la creación del WebGLRenderer varias veces dentro del mismo proceso.
+
+Objetivo:
+- Reducir los fallos intermitentes de "Error creating WebGL context" y evitar tener que abrir 2 o 3 veces.
+
+Uso recomendado:
+cd "D:\Mascota IAssistant_mascot"
+.\.venv\Scripts\python.exe .ssistant_desktop_qt.py

@@ -1,0 +1,14 @@
+Parche aplicado sobre fase 3.5 prueba 44
+
+Cambios principales:
+- Corrige el modo compatibilidad de Qt/WebEngine: ya no desactiva el software rasterizer.
+- Añade diagnóstico de WebGL y del renderer dentro de desktop_qt.html y avatar_qt_only.mjs.
+- Propaga errores de módulo JS, WebGL y renderer al loader de Python.
+- Mejora el relanzado en modo compatibilidad cuando el runtime se atasca.
+- Añade lanzador DEBUG visible: Iniciar_Asistente_Escritorio_Qt_DEBUG.bat
+- El limpiador ya no toca .venv salvo que se use -RemoveVenv.
+
+Uso recomendado:
+1) .\Limpiar_Proyecto_Asistente.bat
+2) .\Iniciar_Asistente_Escritorio_Qt.bat
+3) Si vuelve a fallar: .\Iniciar_Asistente_Escritorio_Qt_DEBUG.bat

@@ -1,0 +1,7 @@
+PARCHE FIX LOADER/AVATAR 47
+
+- El loader ya no marca listo si el runtime/modelo no quedó listo.
+- Se agrega validación modelLoaded.
+- Se muestra el error real dentro de la vista web cuando el avatar falla.
+- Se evita el falso positivo del READY_PATH.
+- La ventana de carga muestra el estado del modelo.

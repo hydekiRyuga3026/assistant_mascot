@@ -1,0 +1,2 @@
+Parche para relajar la condicion de exito del loader en assistant_desktop_qt.py.
+Acepta runtime conocido + ventana/web visible como exito practico y evita falsos negativos por model_loaded.

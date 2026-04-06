@@ -1,0 +1,14 @@
+Parche para fase 3.5 prueba 51
+
+Causa corregida:
+- La ventana del avatar se quedaba oculta mientras QWebEngine intentaba cargar desktop_qt.html.
+- En este estado, la telemetría quedaba clavada en fase boot/web-loading y el loader externo se quedaba en 42% con "modelo: no".
+
+Cambios:
+- Se muestra la ventana host casi transparente antes de iniciar web.load().
+- Se restablece opacidad normal cuando loadFinished responde.
+- Si el render process cae, se fuerza visibilidad para mostrar diagnóstico.
+
+Archivos:
+- avatar_qt_mod/window.py
+- avatar_qt_mod/bootstrap.py

@@ -1,0 +1,10 @@
+Parche para fase 3.5 prueba 53
+
+Cambios:
+- El loader ahora acepta visual_ready como exito practico si el modelo ya esta visible.
+- Se separan visual_ready, runtime_ready y full_ready.
+- El runtime JS publica visualReady antes de que yaw/turnManager terminen.
+
+Aplicacion:
+1) Reemplaza los archivos del zip sobre D:\Mascota IA\assistant_mascot
+2) Ejecuta en debug si quieres verificar: .\.venv\Scripts\python.exe .\assistant_desktop_qt.py

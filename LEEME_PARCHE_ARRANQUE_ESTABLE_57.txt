@@ -1,0 +1,3 @@
+Este parche hace dos cambios para estabilizar el arranque:
+1) El loader usa modo compatibilidad desde el primer intento para evitar el fallo intermitente de WebGL.
+2) Se crea un lock simple para impedir abrir varios loaders al mismo tiempo.

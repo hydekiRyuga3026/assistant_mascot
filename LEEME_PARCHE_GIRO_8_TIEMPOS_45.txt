@@ -1,0 +1,12 @@
+PARCHE GIRO 8 TIEMPOS / 45° SUAVE
+
+Cambios:
+- Los botones -45° y +45° ahora lanzan un giro manual suave, no brusco.
+- Cada pulsación hace un paso cercano a 45° con easing y duración visible.
+- El giro aporta aprendizaje incremental: 8 giros de 45° completan una vuelta de entrenamiento.
+- Se aumentó un poco la pausa del patrullaje para que el giro termine sin pelearse con el movimiento.
+
+Archivos tocados:
+- web/avatar_yaw_master.mjs
+- web/avatar_qt_only.mjs
+- avatar_qt_mod/ipc.py

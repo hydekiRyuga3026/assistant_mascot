@@ -1,0 +1,16 @@
+Parche de estabilidad v49
+
+Cambios principales:
+- Arranque limpio obligatorio: mata procesos viejos y limpia IPC.
+- IPC por sesion en %TEMP%\assistant_qt_ipc\<sesion>.
+- Health check real en /healthz.
+- Estado del bootstrap ya no mezcla JSON viejo.
+- Runtime expected alineado con runtime real.
+- Limpieza no toca .venv salvo que se use -RemoveVenv.
+- Cierre del avatar limpia tambien el archivo de comandos.
+
+Uso recomendado:
+1) cd /d "D:\Mascota IA\assistant_mascot"
+2) .\Limpiar_Proyecto_Asistente.bat
+3) .\Iniciar_Asistente_Escritorio_Qt.bat
+4) Si falla, .\Iniciar_Asistente_Escritorio_Qt_DEBUG.bat

@@ -1,0 +1,3 @@
+Parche para assistant_mascot fase 3.5 prueba 50.
+Corrige el SyntaxError por f-string sin cerrar en assistant_desktop_qt.py.
+Reemplaza solo assistant_desktop_qt.py.

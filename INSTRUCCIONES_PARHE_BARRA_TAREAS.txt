@@ -1,0 +1,39 @@
+PARCHE — Panel de control acoplado + anclaje a barra de tareas
+
+Archivos incluidos:
+- assistant_controls_qt.py
+- assistant_avatar_qt.py
+- web\avatar_qt_only.mjs
+
+Qué cambia:
+1) El panel de control ahora es compacto, oscuro y se acopla por defecto debajo del avatar.
+2) Se añadieron controles de "Piso": Subir / Reset / Bajar.
+3) Se añadió el botón "Pegar barra" para reanclar el avatar a la barra de tareas.
+4) El avatar arranca con mejor ajuste vertical para que deje de verse flotando.
+
+Cómo reemplazar en tu carpeta:
+Tu carpeta base, según tu captura, es:
+D:\Mascota IA\assistant_mascot
+
+Pasos:
+1. Cierra la asistente si está abierta.
+2. Haz una copia de seguridad de estos archivos actuales:
+   - D:\Mascota IA\assistant_mascot\assistant_controls_qt.py
+   - D:\Mascota IA\assistant_mascot\assistant_avatar_qt.py
+   - D:\Mascota IA\assistant_mascot\web\avatar_qt_only.mjs
+3. Extrae este zip en una carpeta temporal.
+4. Copia la carpeta "assistant_mascot" del parche encima de:
+   D:\Mascota IA\
+5. Cuando Windows pregunte, elige:
+   - Reemplazar archivos en el destino.
+
+Inicio recomendado:
+- Ejecuta: D:\Mascota IA\assistant_mascot\Iniciar_Asistente_Escritorio_Qt.ps1
+
+Uso nuevo:
+- "Pegar barra": reubica el avatar sobre la barra de tareas.
+- "Piso > Bajar": baja un poco más al avatar si aún flota.
+- "Piso > Subir": lo levanta si quedó demasiado abajo.
+- "Desacoplar": suelta el panel; "Acoplar" vuelve a pegarlo al avatar.
+
+Si quieres volver al estado anterior, restaura los 3 archivos de respaldo.

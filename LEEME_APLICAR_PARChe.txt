@@ -1,0 +1,31 @@
+PARCHE: Navegación IA (A* + colisiones por grilla) + piso robusto
+
+Cómo aplicarlo en Windows PowerShell:
+
+1) Cierra el servidor (Ctrl+C donde corre uvicorn) para que no bloquee archivos.
+
+2) Ajusta el nombre del zip (este parche) y ejecuta:
+
+$zip    = "D:\Mascota IA\assistant_mascot_ai_nav2_patch.zip"
+$target = "D:\Mascota IA\assistant_mascot"
+$tmp    = Join-Path $env:TEMP ("mascot_patch_" + [guid]::NewGuid().ToString("N"))
+
+if (!(Test-Path $zip))    { throw "No encuentro el zip: $zip" }
+if (!(Test-Path $target)) { throw "No encuentro la carpeta destino: $target" }
+
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+Expand-Archive -Path $zip -DestinationPath $tmp -Force
+
+# el zip trae una carpeta 'assistant_mascot' dentro
+$src = Join-Path $tmp "assistant_mascot"
+if (!(Test-Path $src)) { $src = $tmp }
+
+robocopy $src $target /E /COPY:DAT /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
+Remove-Item $tmp -Recurse -Force
+
+"OK: parche aplicado"
+
+3) Levanta el servidor:
+cd "D:\Mascota IA\assistant_mascot"
+.\.venv\Scripts\Activate.ps1
+uvicorn server:app --host 127.0.0.1 --port 8000 --reload

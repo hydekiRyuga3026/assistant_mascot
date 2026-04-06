@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Asistente Base — Desktop Qt</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+      font-family: Segoe UI, sans-serif;
+    }
+    canvas {
+      display: block;
+      background: transparent !important;
+    }
+    #avatar-error {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 24, 39, 0.92);
+      color: #f3f4f6;
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+      font-size: 12px;
+      line-height: 1.35;
+      display: none;
+      z-index: 99999;
+      pointer-events: none;
+    }
+    #avatar-error b { color: #fecaca; }
+  </style>
+  <script>
+    window.__avatarBootDiagnostics = { lastError: "", lastRejection: "", moduleError: "", webglError: "", webgl: "", renderer: "", modelLoaded: false, runtimeReady: false, version: "desconocido", phase: "html-bootstrap" };
+    window.__avatarRuntimeReady__ = false;
+    window.__avatarModelLoaded__ = false;
+    window.__showAvatarFatalError = (msg) => {
+      const box = document.getElementById('avatar-error');
+      if (!box) return;
+      box.style.display = 'block';
+      box.innerHTML = '<b>Error avatar:</b> ' + String(msg || 'desconocido');
+    };
+    window.addEventListener("error", (ev) => {
+      const msg = String(ev?.message || ev?.error || "error-js");
+      window.__avatarBootDiagnostics.lastError = msg;
+      window.__showAvatarFatalError(msg);
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      const msg = String(ev?.reason || "promise-rejection");
+      window.__avatarBootDiagnostics.lastRejection = msg;
+      window.__showAvatarFatalError(msg);
+    });
+  </script>
+</head>
+<body>
+  <div id="avatar-error"></div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import("./avatar_qt_only.mjs").catch((err) => {
+      const msg = String(err?.message || err || "module-import-failed");
+      window.__avatarBootDiagnostics.moduleError = msg;
+      window.__showAvatarFatalError(msg);
+      console.error("module-import-failed", err);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Parche para fase 3.5 prueba 55
+
+Corrige el falso negativo del loader cuando el avatar ya esta visible y el runtime ya existe.
+
+Causa real corregida:
+- avatar_qt_mod/ipc.py sobrescribia avatar_state.json sin volver a incluir model_loaded, visual_ready y full_ready.
+- El loader leia runtime_version valida, pero veia model_loaded ausente/falso y seguia marcando 96%.
+
+Cambios:
+- avatar_qt_mod/ipc.py ahora escribe model_loaded, visual_ready, runtime_ready, full_ready, web_loaded y error en cada refresco.
+- assistant_desktop_qt.py acepta mejor el estado runtime valido + flags de ready ya persistidos.

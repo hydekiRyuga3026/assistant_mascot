@@ -1,0 +1,10 @@
+Parche para assistant_desktop_qt.py
+
+Qué corrige:
+- Relaja la condición de éxito del loader.
+- Si el avatar ya está vivo, el runtime ya es conocido y hay evidencia visual/operativa suficiente,
+  el loader se cierra y abre/acepta los controles.
+- Evita falsos negativos cuando model_loaded llega tarde o falta, pero el avatar ya está visible.
+
+Uso:
+Reemplaza assistant_mascot/assistant_desktop_qt.py con este parche.

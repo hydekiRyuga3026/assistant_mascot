@@ -1,0 +1,5 @@
+Parche para fase 3.5 prueba 48
+
+Corrige el congelamiento en 42% causado porque avatar_qt_only.mjs no reportaba modelLoaded en getRuntimeInfo() y tampoco marcaba bootDiag.modelLoaded=true al cargar el modelo.
+
+Resultado: bootstrap.py esperaba modelLoaded=true, pero JS siempre devolvía false, así que el loader nunca pasaba de runtime-wait/web-loaded aunque el HTML sí hubiese cargado.

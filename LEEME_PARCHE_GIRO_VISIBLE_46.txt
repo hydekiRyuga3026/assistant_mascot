@@ -1,0 +1,12 @@
+Parche de giro visible con anticipacion de cabeza
+
+Cambios:
+- El frente visual al cargar se normaliza como 0° logico para el yaw manual.
+- Antes del giro de ±45°, la cabeza y el torso anticipan sutilmente hacia el lado del giro.
+- El head-look automatico se pausa durante el giro manual y se restaura al terminar.
+- Se amplio la pausa de patrullaje para que no interfiera con el giro.
+
+Archivos:
+- web/avatar_yaw_master.mjs
+- web/avatar_qt_only.mjs
+- avatar_qt_mod/ipc.py

@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+logs/
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+assistant_desktop.lock
